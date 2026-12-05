@@ -1562,7 +1562,7 @@ pub const App = struct {
         if (self.download_pid) |pid| {
             if (procs.reapIfDone(pid)) {
                 self.download_pid = null;
-                self.setStatus("база RuTracker распакована · rutracker-20261031.xml", .ok);
+                self.setStatus("база RuTracker распакована · " ++ procs.rutracker_dump, .ok);
             }
         }
     }

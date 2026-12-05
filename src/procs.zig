@@ -406,8 +406,9 @@ pub fn installRekarma(io: Io, home: []const u8, log_path: []const u8) !void {
 
 /// The RuTracker database source. The address is fixed, the archive has the
 /// upstream name, and `xz -d` turns it into the `.xml` beside it.
-pub const rutracker_address = "a74d01ff38a9a737cc009f54ae4bf4f0b03c446aa61e1c1d11fff5c6f6df06fc";
-pub const rutracker_archive = "rutracker-20261031.xml.xz";
+pub const rutracker_address = "9ba94cf9a19b26c6cedf9b4a0db21ba9ad30129720a70179d2b140fc48ceccd0";
+pub const rutracker_dump = "rutracker-20261128.xml";
+pub const rutracker_archive = rutracker_dump ++ ".xz";
 
 /// The ant-client installer is a curl|bash pipeline, so it needs a shell.
 pub fn antClientCommand(buf: []u8) ![]const u8 {
@@ -1009,8 +1010,8 @@ test "procs: the rutracker command downloads, unpacks and drops the archive" {
     var buf: [1024]u8 = undefined;
     const cmd = try rutrackerCommand(&buf, "/usr/bin/ant", "/usr/bin/xz");
     try testing.expect(std.mem.indexOf(u8, cmd, rutracker_address) != null);
-    try testing.expect(std.mem.indexOf(u8, cmd, "-o rutracker-20261031.xml.xz") != null);
-    try testing.expect(std.mem.indexOf(u8, cmd, "-d -f rutracker-20261031.xml.xz") != null);
+    try testing.expect(std.mem.indexOf(u8, cmd, "-o rutracker-20261128.xml.xz") != null);
+    try testing.expect(std.mem.indexOf(u8, cmd, "-d -f rutracker-20261128.xml.xz") != null);
     // xz -d removes the input unless -k is passed; the archive must be gone.
     try testing.expect(std.mem.indexOf(u8, cmd, " -k ") == null);
 }

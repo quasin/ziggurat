@@ -256,5 +256,5 @@ Running the interface needs `rekarma` (itself built with libfuse3) and
   are reaped with `procs.reapIfDone`, not the per-tick `players` list: that list
   is cleared after one non-blocking `waitpid`, which would drop a still-running
   pid and leave a zombie. Both jobs write their output to `.ziggurat/*.log`; the
-  RuTracker one downloads `rutracker-20261031.xml.xz` into the startup directory
+  RuTracker one downloads `rutracker-20261128.xml.xz` into the startup directory
   and lets `xz -d` replace it with the `.xml`.
