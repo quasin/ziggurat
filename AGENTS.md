@@ -169,7 +169,8 @@ Running the interface needs `rekarma` (itself built with libfuse3) and
   `~/.local/bin` when the name resolves nowhere, and uses that path for the run
   (`rekarma_release`/`rekarma_asset` in `procs.zig` — bump the tag with the
   release). It never touches an explicit `--rekarma` path, and a target with no
-  published asset keeps the warning. The mount then runs from whatever directory
+  published asset keeps the warning: riscv64 is one since rekarma 0.1.3, whose
+  libdegitx supports x64/x86/arm64/armv7 only. The mount then runs from whatever directory
   ziggurat was started in, creating `mnt/` and `.ziggurat/` there.
 - **A mount appears later than the daemon that started it.** `rekarma --daemon`
   forks, prints its pid and exits, so the spawn says nothing about the mount:
