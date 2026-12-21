@@ -168,9 +168,10 @@ Running the interface needs `rekarma` (itself built with libfuse3) and
   therefore installs the `rekarma-<triple>` asset of its own release into
   `~/.local/bin` when the name resolves nowhere, and uses that path for the run
   (`rekarma_release`/`rekarma_asset` in `procs.zig` — bump the tag with the
-  release). It never touches an explicit `--rekarma` path, and a target with no
-  published asset keeps the warning: riscv64 is one since rekarma 0.1.3, whose
-  libdegitx supports x64/x86/arm64/armv7 only. The mount then runs from whatever directory
+  release). It never touches an explicit `--rekarma` path; an unpublished
+  target keeps the warning instead of failing on a missing download (all three
+  published triples — x86_64, aarch64, riscv64 — have an asset since 0.1.4).
+  The mount then runs from whatever directory
   ziggurat was started in, creating `mnt/` and `.ziggurat/` there.
 - **A mount appears later than the daemon that started it.** `rekarma --daemon`
   forks, prints its pid and exits, so the spawn says nothing about the mount:

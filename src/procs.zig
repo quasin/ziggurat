@@ -354,14 +354,11 @@ pub const qbittorrent_webui_port: u16 = 8090;
 /// no package manager that carries it — the binary beside the matching triple
 /// is the whole install. The tag is spelled out because the asset URL is built
 /// at compile time; it is the version this source was released with.
-pub const rekarma_release = "https://github.com/quasin/rekarma/releases/download/v0.1.3/";
+pub const rekarma_release = "https://github.com/quasin/rekarma/releases/download/v0.1.4/";
 pub const rekarma_asset: ?[]const u8 = switch (builtin.cpu.arch) {
     .x86_64 => "rekarma-x86_64-linux-gnu",
     .aarch64 => "rekarma-aarch64-linux-gnu",
-    // rekarma 0.1.3 dropped riscv64 (its libdegitx supports x64/x86/arm64/armv7
-    // only), so a riscv64 ziggurat has no engine asset to fetch; it keeps the
-    // "not found" warning instead of failing on a missing download.
-    .riscv64 => null,
+    .riscv64 => "rekarma-riscv64-linux-gnu",
     // Any other target still compiles; it just has no asset to fetch and falls
     // back to the existing "not found" warning.
     else => null,

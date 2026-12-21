@@ -40,8 +40,7 @@ Watching a release needs two more programs on `PATH` (both overridable):
   gets it installed on the first start: ziggurat fetches
   `rekarma-<triple>` from its own GitHub release into `~/.local/bin/rekarma`
   (only for the default name — an explicit `--rekarma <path>` is left alone).
-  Published engine assets are x86_64 and aarch64; riscv64 has none since
-  rekarma 0.1.3 and keeps the "not found" warning.
+  Published engine assets are x86_64, aarch64 and riscv64.
 - `xdg-open` — hands a file of the mount to the desktop's default application,
   started as `xdg-open <path-inside-the-mount>`. Ziggurat names no player of its
   own: a film opens in whatever plays video, a book in whatever reads it.
